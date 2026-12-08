@@ -141,12 +141,13 @@ table.xl td.editing{font-family:var(--f-mono);font-size:14px}
 .chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cat h2{font-size:20px;margin:18px 0 8px}
-.sc{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) 120px;gap:16px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
 .cat .list{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .cat .list .sc:last-child{border-bottom:0}
 .sc .what{min-width:0}
 .sc .what small{display:block;color:var(--muted);font-size:13px}
 .sc .keys{display:flex;flex-direction:column;gap:4px;min-width:0}
+.sc > .pill{justify-self:end}
 .sc .keys .other{font-size:13px;color:var(--muted)}
 .pill{font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
 button.pill.try{border-color:var(--accent);color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit}
