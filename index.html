@@ -83,6 +83,9 @@ nav.tabs a:focus-visible,button:focus-visible,input:focus-visible{outline:3px so
 .note{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:15px}
 kbd{font-family:var(--f-mono);font-size:.82em;font-weight:600;background:var(--key);color:var(--ink);border:1px solid var(--key-edge);border-bottom-width:3px;border-radius:6px;padding:1px 7px;white-space:nowrap;display:inline-block;line-height:1.5}
 .plus{color:var(--muted);margin:0 2px;font-size:.85em}
+.combo{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:middle}
+.combos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.combos .o{color:var(--muted);font-size:14px}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--head);border-radius:5px;padding:1px 6px}
 button.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
 button.btn:hover{border-color:var(--accent)}
@@ -147,7 +150,7 @@ table.xl td.editing{font-family:var(--f-mono);font-size:14px}
 .sc .keys .other{font-size:13px;color:var(--muted)}
 .pill{font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
 button.pill.try{border-color:var(--accent);color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit}
-@media (max-width:640px){.sc{grid-template-columns:minmax(0,1fr) auto}.sc .keys{grid-column:1/2}}
+@media (max-width:640px){.sc{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.sc .keys{grid-column:1/-1;grid-row:2}}
 
 /* fórmulas */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -359,9 +362,9 @@ function lookupMap(){const m={};SC.forEach(s=>s[lang].forEach(d=>{const c=canonD
 let LOOK=lookupMap();
 
 function kbdHTML(s){
-  if(s==='Flechas'||s==='Arrows')return '<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>';
+  if(s==='Flechas'||s==='Arrows')return '<span class="combo"><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span>';
   let parts; if(s.endsWith('++'))parts=s.slice(0,-2).split('+').concat(['+']); else parts=s.split('+');
-  return parts.map(p=>{const t=p==='Flecha'?'Flecha ↓':p==='Arrow'?'Arrow ↓':p;return '<kbd>'+esc(t)+'</kbd>'}).join('<span class="plus">+</span>');
+  return '<span class="combo">'+parts.map(p=>{const t=p==='Flecha'?'Flecha ↓':p==='Arrow'?'Arrow ↓':p;return '<kbd>'+esc(t)+'</kbd>'}).join('<span class="plus">+</span>')+'</span>';
 }
 function K(es,en){const s=lang==='es'?es:en;return kbdHTML(s)}
 
@@ -902,7 +905,7 @@ function renderSC(){
     h+='<div class="cat"><h2>'+esc(cat)+'</h2><div class="list">';
     items.forEach((s,i)=>{
       const same=s.es.join()===s.en.join();
-      h+='<div class="sc"><div class="what">'+esc(s.what)+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</div><div class="keys"><div>'+s[lang].map(kbdHTML).join(' o ')+'</div>'+(same?'':'<div class="other">'+(other==='en'?'Excel en inglés: ':'Excel en español: ')+s[other].map(x=>esc(x)).join(' o ')+'</div>')+'</div>'+
+      h+='<div class="sc"><div class="what">'+esc(s.what)+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</div><div class="keys"><div class="combos">'+s[lang].map(kbdHTML).join('<span class="o">o</span>')+'</div>'+(same?'':'<div class="other">'+(other==='en'?'Excel en inglés: ':'Excel en español: ')+s[other].map(x=>esc(x)).join(' o ')+'</div>')+'</div>'+
         (s.sim?'<button class="pill try" type="button" data-i="'+SC.indexOf(s)+'">Pruébalo</button>':'<span class="pill">Solo en Excel</span>')+'</div>';
     });h+='</div></div>';
   });
