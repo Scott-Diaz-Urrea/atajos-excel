@@ -86,6 +86,7 @@ kbd{font-family:var(--f-mono);font-size:.82em;font-weight:600;background:var(--k
 .combo{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;vertical-align:middle}
 .combos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .combos .o{color:var(--muted);font-size:14px}
+.alt{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 code{font-family:var(--f-mono);font-size:.9em;background:var(--head);border-radius:5px;padding:1px 6px}
 button.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
 button.btn:hover{border-color:var(--accent)}
@@ -140,18 +141,29 @@ table.xl td.editing{font-family:var(--f-mono);font-size:14px}
 #q{font:inherit;flex:1;min-width:220px;border:1px solid var(--line);border-radius:8px;padding:9px 12px;background:var(--panel);color:var(--ink)}
 .chip{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cat h2{font-size:20px;margin:18px 0 8px}
-.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px) 120px;gap:16px;align-items:center;padding:9px 12px;border-bottom:1px solid var(--line);background:var(--panel)}
-.cat .list{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cat h2{font-size:20px;margin:22px 0 8px}
+.cat .list{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.sc{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) 124px;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);min-height:56px}
 .cat .list .sc:last-child{border-bottom:0}
-.sc .what{min-width:0}
-.sc .what small{display:block;color:var(--muted);font-size:13px}
-.sc .keys{display:flex;flex-direction:column;gap:4px;min-width:0}
-.sc > .pill{justify-self:end}
-.sc .keys .other{font-size:13px;color:var(--muted)}
-.pill{font-size:13px;border-radius:999px;padding:3px 10px;white-space:nowrap;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
-button.pill.try{border-color:var(--accent);color:var(--accent);font-weight:700;cursor:pointer;font-family:inherit}
-@media (max-width:640px){.sc{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}.sc .keys{grid-column:1/-1;grid-row:2}}
+.sc.head{min-height:0;padding-block:8px;background:var(--head);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.sc .what{min-width:0;font-size:16px}
+.sc .what small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+.sc .mine,.sc .other{min-width:0}
+.sc .mine kbd{font-size:15px;padding:2px 9px}
+.sc .other kbd{opacity:.6;font-size:13px}
+.sc .same{color:var(--muted);font-size:14px}
+.sc .tag{display:none;font-size:12px;color:var(--muted);margin-right:6px}
+.pill{font-size:13px;border-radius:999px;padding:4px 0;width:112px;text-align:center;white-space:nowrap;border:1px solid var(--line);color:var(--muted);background:var(--bg);justify-self:end}
+button.pill.try{border-color:var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:700;cursor:pointer;font-family:inherit}
+button.pill.try:hover{filter:brightness(1.08)}
+@media (max-width:760px){
+  .sc{grid-template-columns:minmax(0,1fr) auto;row-gap:8px}
+  .sc.head{display:none}
+  .sc .mine,.sc .other{grid-column:1/-1}
+  .sc .other{display:flex;align-items:center;flex-wrap:wrap}
+  .sc .tag{display:inline}
+  .sc .what{grid-row:1;grid-column:1}.sc .pill{grid-row:1;grid-column:2}
+}
 
 /* fórmulas */
 .fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
@@ -250,7 +262,7 @@ button.copy.ok{background:#f2b632;color:#3b2a00}
       <input id="q" type="search" placeholder="Buscar: copiar, negrita, fecha…" aria-label="Buscar atajo">
       <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
     </div>
-    <p class="note" style="margin-top:12px">La primera tecla que ves es la de tu Excel (cambia el idioma arriba). Debajo, en gris, está la del otro idioma. Si un atajo no te funciona, prueba con la otra: depende de la versión. Los marcados con <b>Pruébalo</b> funcionan en la hoja de práctica.</p>
+    <p class="note" style="margin-top:12px">La primera tecla que ves es la de tu Excel (cambia el idioma arriba). Al lado está la del otro idioma. Si un atajo no te funciona, prueba con la otra: depende de la versión. Los marcados con <b>Pruébalo</b> funcionan en la hoja de práctica.</p>
     <div id="sclist"></div>
   </section>
 
@@ -904,9 +916,12 @@ function renderSC(){
     const items=SC.filter(s=>s.cat===cat&&(!q||norm(s.what+' '+s.note+' '+s.es.join(' ')+' '+s.en.join(' ')).includes(q)));
     if(!items.length)return;
     h+='<div class="cat"><h2>'+esc(cat)+'</h2><div class="list">';
+    h+='<div class="sc head"><div>Qué hace</div><div>'+(lang==='es'?'Su Excel (español)':'Su Excel (inglés)')+'</div><div>'+(lang==='es'?'Excel en inglés':'Excel en español')+'</div><div></div></div>';
     items.forEach((s,i)=>{
       const same=s.es.join()===s.en.join();
-      h+='<div class="sc"><div class="what">'+esc(s.what)+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</div><div class="keys"><div class="combos">'+s[lang].map(kbdHTML).join('<span class="o">o</span>')+'</div>'+(same?'':'<div class="other">'+(other==='en'?'Excel en inglés: ':'Excel en español: ')+s[other].map(x=>esc(x)).join(' o ')+'</div>')+'</div>'+
+      h+='<div class="sc"><div class="what">'+esc(s.what)+(s.note?'<small>'+esc(s.note)+'</small>':'')+'</div>'+
+        '<div class="mine"><div class="combos">'+s[lang].map((x,i)=>i?'<span class="alt"><span class="o">o</span>'+kbdHTML(x)+'</span>':kbdHTML(x)).join('')+'</div></div>'+
+        '<div class="other"><span class="tag">'+(other==='en'?'En inglés:':'En español:')+'</span>'+(same?'<span class="same">Igual</span>':'<div class="combos">'+s[other].map((x,i)=>i?'<span class="alt"><span class="o">o</span>'+kbdHTML(x)+'</span>':kbdHTML(x)).join('')+'</div>')+'</div>'+
         (s.sim?'<button class="pill try" type="button" data-i="'+SC.indexOf(s)+'">Pruébalo</button>':'<span class="pill">Solo en Excel</span>')+'</div>';
     });h+='</div></div>';
   });
